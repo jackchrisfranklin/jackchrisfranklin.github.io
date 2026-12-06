@@ -26,6 +26,15 @@
       "title": "Specialized Subsystem Agents",
       "subtitle": "Marsh • Christine • Lill-E",
       "description": "Modular cognitive architecture separating security monitoring, system maintenance, and episodic memory."
+    },
+    {
+      "tag": "COMPLIANCE",
+      "date": "HOSTED",
+      "title": "Marcus Privacy & Legal Documentation",
+      "subtitle": "Google Play Store Compliance",
+      "description": "Official privacy policy, permissions disclosures, and user data deletion documentation for Marcus AI Home Launcher.",
+      "link": "/legal/",
+      "linkLabel": "OPEN LEGAL DOCS →"
     }
   ]
 }
