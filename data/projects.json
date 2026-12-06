@@ -1,0 +1,22 @@
+{
+  "panelTitle": "PERSONAL PROJECTS // REPOSITORY INDEX",
+  "tickerMessage": "Loaded open-source and personal software builds.",
+  "items": [
+    {
+      "tag": "ANDROID",
+      "date": "2026",
+      "title": "Marcus AI Home Launcher",
+      "subtitle": "Kotlin • Jetpack Compose • LiteRT-LM",
+      "description": "Native Android home launcher integrating on-device LLM inference, Whisper speech recognition, and gaze-triggered interaction.",
+      "link": "https://github.com/jackchrisfranklin",
+      "linkLabel": "VIEW ON GITHUB →"
+    },
+    {
+      "tag": "DATABASE",
+      "date": "2026",
+      "title": "Normalized Clinical Relational Database",
+      "subtitle": "MySQL • Schema Design",
+      "description": "Normalized relational clinical data architecture with complex analytical queries and entity-relationship modeling."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "panelTitle": "ABOUT ME // BIOGRAPHY",
+  "statusTag": "ONLINE",
+  "tickerMessage": "Viewing primary profile — J Christopher Franklin.",
+  "heading": "About me:",
+  "bio": "Hi I'm Jack, I'm a 2nd Year student studying Artificial Intelligence at Anglia Ruskin University, Cambridge. I have over 5 years experience with Python, over 3 years experience with C and C++, and I have worked on a wide array of open-source and commercial products.",
+  "photo": "assets/profile.jpg",
+  "photoCaption": "J. C. FRANKLIN // CAMBRIDGE, UK",
+  "skills": ["Python (5+ Yrs)", "C / C++ (3+ Yrs)", "Kotlin & Jetpack Compose", "Local LLMs & Whisper", "Linux Systems", "SQL & Database Design"]
+}

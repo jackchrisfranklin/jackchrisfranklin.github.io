@@ -1,0 +1,13 @@
+{
+  "panelTitle": "EDUCATION // ACADEMIC LOG",
+  "tickerMessage": "Loaded academic credentials and university coursework.",
+  "items": [
+    {
+      "tag": "UNDERGRADUATE",
+      "date": "PRESENT",
+      "title": "BSc (Hons) Artificial Intelligence",
+      "subtitle": "Anglia Ruskin University, Cambridge",
+      "description": "2nd Year student focusing on machine learning architectures, relational database design & implementation, software engineering, and local neural inference."
+    }
+  ]
+}

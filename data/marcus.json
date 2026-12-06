@@ -1,0 +1,31 @@
+{
+  "panelTitle": "M.A.R.C.U.S. // SYSTEM ARCHITECTURE",
+  "tickerMessage": "Inspecting M.A.R.C.U.S. Desktop Shell & cognitive subsystems.",
+  "systemSummary": {
+    "title": "Marcus OS — Offline-First Personal AI Assistant",
+    "description": "A modular, local-first AI assistant engineered across Debian Linux and Android, featuring quantized LLMs, Whisper STT, Piper TTS, speaker biometrics, and multi-agent task routing."
+  },
+  "items": [
+    {
+      "tag": "DESKTOP SHELL",
+      "date": "ACTIVE",
+      "title": "Marcus OS Desktop HUD",
+      "subtitle": "Linux • Python • Local Inference",
+      "description": "Tactical desktop overlay providing real-time voice command execution, pinned notes, media controls, and system telemetry."
+    },
+    {
+      "tag": "VOICE PIPELINE",
+      "date": "CORE",
+      "title": "Offline STT & Neural TTS",
+      "subtitle": "faster-whisper • Piper-TTS",
+      "description": "Low-latency local speech transcription and natural voice synthesis running entirely without cloud dependencies."
+    },
+    {
+      "tag": "MULTI-AGENT",
+      "date": "ECOSYSTEM",
+      "title": "Specialized Subsystem Agents",
+      "subtitle": "Marsh • Christine • Lill-E",
+      "description": "Modular cognitive architecture separating security monitoring, system maintenance, and episodic memory."
+    }
+  ]
+}
