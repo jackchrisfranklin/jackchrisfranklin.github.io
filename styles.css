@@ -533,6 +533,7 @@ body {
   0%   { box-shadow: 0 0 0 2px var(--cyan-bright); background: rgba(55, 179, 197, 0.12); }
   100% { box-shadow: 0 0 0 2px transparent; background: transparent; }
 }
+<<<<<<< HEAD
 
 /* Boot screen already shown this session */
 .skip-boot .loader-screen { display: none !important; }
@@ -541,3 +542,5 @@ body {
 .hud-nav { gap: 6px; }
 .nav-tab { padding: 8px 10px; font-size: 0.74rem; letter-spacing: 0.04em; gap: 6px; }
 .hud-topbar { gap: 12px; }
+=======
+>>>>>>> e49fed9f8417124854d6050c9172fd46255036ab
