@@ -472,6 +472,15 @@ body {
   flex-wrap: wrap;
 }
 
+.marcus-emblem {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 12px rgba(78, 210, 230, 0.35));
+  flex-shrink: 0;
+}
+
 .marcus-ring {
   width: 84px;
   height: 84px;

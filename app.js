@@ -97,7 +97,10 @@ function renderHome(data) {
 function renderCardsSection(data, isMarcus = false) {
   const marcusBanner = isMarcus && data.systemSummary ? `
     <div class="marcus-header-banner">
-      <div class="marcus-ring">M.A.R.C.U.S.</div>
+      ${data.systemSummary.logo
+        ? `<img src="${data.systemSummary.logo}" alt="M.A.R.C.U.S. Logo" class="marcus-emblem" />`
+        : `<div class="marcus-ring">M.A.R.C.U.S.</div>`
+      }
       <div>
         <h2 class="about-heading" style="margin-bottom:6px;">${data.systemSummary.title}</h2>
         <p class="record-desc">${data.systemSummary.description}</p>
