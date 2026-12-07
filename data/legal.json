@@ -1,0 +1,54 @@
+{
+  "panelTitle": "LEGAL // COMPLIANCE DOCUMENTS",
+  "tickerMessage": "Loaded legal and compliance documents for Marcus AI: Home Launcher.",
+  "items": [
+    {
+      "tag": "OVERVIEW",
+      "date": "MARCUS AI",
+      "title": "Legal & Compliance Overview",
+      "description": "Official privacy, data protection, permissions, terms and support documentation for Marcus AI: Home Launcher.",
+      "link": "legal/index.html",
+      "linkLabel": "OPEN DOCUMENT →"
+    },
+    {
+      "tag": "PRIVACY",
+      "date": "MARCUS AI",
+      "title": "Privacy Policy",
+      "description": "How personal data is kept on your phone, default Offline Privacy Mode, voice routing, and Google Play / RevenueCat billing.",
+      "link": "legal/privacy.html",
+      "linkLabel": "OPEN DOCUMENT →"
+    },
+    {
+      "tag": "UK GDPR",
+      "date": "MARCUS AI",
+      "title": "Data Protection & UK GDPR Notice",
+      "description": "On-device storage, Google Cloud Auto Backup exclusions, Knowledge Bank Zero-PII filtering, and what one-tap Erase All Data removes.",
+      "link": "legal/data-protection.html",
+      "linkLabel": "OPEN DOCUMENT →"
+    },
+    {
+      "tag": "PERMISSIONS",
+      "date": "MARCUS AI",
+      "title": "Android Permissions Disclosure",
+      "description": "Every permission, foreground service and optional hardware capability declared in the app, plus sensitive permissions intentionally omitted.",
+      "link": "legal/permissions.html",
+      "linkLabel": "OPEN DOCUMENT →"
+    },
+    {
+      "tag": "TERMS",
+      "date": "MARCUS AI",
+      "title": "Terms of Use",
+      "description": "Licence scope, Free vs. Marcus Pro plans, UK consumer rights, on-device AI limits, user plugins, and England and Wales governing law.",
+      "link": "legal/terms.html",
+      "linkLabel": "OPEN DOCUMENT →"
+    },
+    {
+      "tag": "SUPPORT",
+      "date": "MARCUS AI",
+      "title": "Support & User Guide",
+      "description": "Developer contact, setup instructions, Gallery PIN recovery, and bug reporting.",
+      "link": "legal/support.html",
+      "linkLabel": "OPEN DOCUMENT →"
+    }
+  ]
+}

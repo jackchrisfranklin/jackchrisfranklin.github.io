@@ -7,6 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    // Skip the boot screen if it has already played in this tab session
+    try { if (sessionStorage.getItem('jcfBooted')) document.documentElement.classList.add('skip-boot'); } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -59,6 +63,9 @@
         </button>
         <button class="nav-tab" data-tab="marcus">
           <span class="tab-dot"></span> M.A.R.C.U.S.
+        </button>
+        <button class="nav-tab" data-tab="legal">
+          <span class="tab-dot"></span> LEGAL
         </button>
       </nav>
 

@@ -3,7 +3,8 @@ const DATA_FILES = {
   education: 'data/education.json',
   employment: 'data/employment.json',
   projects: 'data/projects.json',
-  marcus: 'data/marcus.json'
+  marcus: 'data/marcus.json',
+  legal: 'data/legal.json'
 };
 
 const cache = {};
@@ -25,6 +26,14 @@ updateClock();
 
 // 2. Loading Screen Sequence
 function runBootSequence() {
+  const shellEl = document.getElementById('app-shell');
+  let alreadyBooted = false;
+  try { alreadyBooted = !!sessionStorage.getItem('jcfBooted'); } catch (e) {}
+  if (alreadyBooted) {
+    document.getElementById('loader-screen').classList.add('fade-out');
+    shellEl.classList.remove('hidden');
+    return;
+  }
   const bar = document.getElementById('loader-bar');
   const percent = document.getElementById('loader-percent');
   const status = document.getElementById('loader-status');
@@ -41,6 +50,7 @@ function runBootSequence() {
       setTimeout(() => {
         loader.classList.add('fade-out');
         shell.classList.remove('hidden');
+        try { sessionStorage.setItem('jcfBooted', '1'); } catch (e) {}
       }, 280);
     }
     bar.style.width = `${progress}%`;
@@ -58,10 +68,26 @@ async function loadSectionData(key) {
   return data;
 }
 
+// Picks the latest timeline entry whose start date has passed
+function resolveStudyStatus(timeline) {
+  const now = new Date();
+  const current = (timeline || [])
+    .filter(s => new Date(s.from) <= now)
+    .sort((a, b) => new Date(a.from) - new Date(b.from))
+    .pop();
+  return current ? current.text : 'a student at Anglia Ruskin University';
+}
+
 // 4. Renderers
 function renderHome(data) {
   const skillsHtml = (data.skills || [])
-    .map(skill => `<span class="skill-chip">${skill}</span>`)
+    .map(skill => skill.target
+      ? `<button type="button" class="skill-chip skill-chip-link" data-lang-target="${skill.target}" title="View ${skill.label} projects">${skill.label} ↗</button>`
+      : `<span class="skill-chip">${skill.label}</span>`)
+    .join('');
+
+  const linksHtml = (data.links || [])
+    .map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="record-link">${l.label}</a>`)
     .join('');
 
   return `
@@ -73,8 +99,9 @@ function renderHome(data) {
         </div>
         <div class="panel-body">
           <h1 class="about-heading">${data.heading}</h1>
-          <p class="about-text">${data.bio}</p>
+          <p class="about-text">${data.bio.replace('{{studyStatus}}', resolveStudyStatus(data.studyTimeline))}</p>
           <div class="skill-chips">${skillsHtml}</div>
+          ${linksHtml ? `<div class="about-links">${linksHtml}</div>` : ''}
         </div>
       </section>
 
@@ -94,6 +121,57 @@ function renderHome(data) {
   `;
 }
 
+function renderCard(item) {
+  return `
+    <article class="record-card">
+      <div class="record-meta">
+        <span class="record-badge ${item.badgeType === 'warn' ? 'warn' : ''}">${item.tag}</span>
+        <span class="record-date">${item.date}</span>
+      </div>
+      <h3 class="record-title">${item.title}</h3>
+      ${item.subtitle ? `<div class="record-subtitle">${item.subtitle}</div>` : ''}
+      <p class="record-desc">${item.description}</p>
+      ${item.link ? `<a href="${item.link}" ${/^https?:/.test(item.link) ? 'target="_blank" rel="noopener"' : ''} class="record-link">${item.linkLabel || 'INSPECT RECORD →'}</a>` : ''}
+    </article>
+  `;
+}
+
+function renderProjects(data) {
+  const langs = data.languages || [];
+  const total = langs.reduce((n, l) => n + l.items.length, 0);
+
+  const jumpHtml = langs
+    .map(l => `<button type="button" class="skill-chip skill-chip-link" data-lang-target="${l.id}">${l.label} (${l.items.length})</button>`)
+    .join('');
+
+  const sectionsHtml = langs.map(l => {
+    const body = l.items.length
+      ? `<div class="records-grid">${l.items.map(renderCard).join('')}</div>`
+      : `<p class="record-desc">${l.emptyMessage || 'No repositories listed yet.'}
+           ${data.githubProfile ? `<a href="${data.githubProfile}" target="_blank" rel="noopener" class="record-link" style="margin-left:8px;">GITHUB →</a>` : ''}
+         </p>`;
+    return `
+      <section class="lang-section" id="lang-${l.id}">
+        <h2 class="lang-heading">${l.label.toUpperCase()} <span class="lang-count mono">// ${l.items.length} ${l.items.length === 1 ? 'REPO' : 'REPOS'}</span></h2>
+        ${body}
+      </section>
+    `;
+  }).join('');
+
+  return `
+    <section class="hud-panel">
+      <div class="panel-header">
+        <span>${data.panelTitle}</span>
+        <span class="panel-tag">${total} RECORDS</span>
+      </div>
+      <div class="panel-body">
+        <div class="skill-chips lang-jump">${jumpHtml}</div>
+        ${sectionsHtml}
+      </div>
+    </section>
+  `;
+}
+
 function renderCardsSection(data, isMarcus = false) {
   const marcusBanner = isMarcus && data.systemSummary ? `
     <div class="marcus-header-banner">
@@ -108,18 +186,7 @@ function renderCardsSection(data, isMarcus = false) {
     </div>
   ` : '';
 
-  const cardsHtml = data.items.map(item => `
-    <article class="record-card">
-      <div class="record-meta">
-        <span class="record-badge ${item.badgeType === 'warn' ? 'warn' : ''}">${item.tag}</span>
-        <span class="record-date">${item.date}</span>
-      </div>
-      <h3 class="record-title">${item.title}</h3>
-      ${item.subtitle ? `<div class="record-subtitle">${item.subtitle}</div>` : ''}
-      <p class="record-desc">${item.description}</p>
-      ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="record-link">${item.linkLabel || 'INSPECT RECORD →'}</a>` : ''}
-    </article>
-  `).join('');
+  const cardsHtml = data.items.map(renderCard).join('');
 
   return `
     <section class="hud-panel">
@@ -130,13 +197,24 @@ function renderCardsSection(data, isMarcus = false) {
       <div class="panel-body">
         ${marcusBanner}
         <div class="records-grid">${cardsHtml}</div>
+        ${data.linkedin ? `<div class="about-links"><a href="${data.linkedin}" target="_blank" rel="noopener" class="record-link">FULL HISTORY ON LINKEDIN →</a></div>` : ''}
       </div>
     </section>
   `;
 }
 
 // 5. Navigation Controller
-async function switchTab(tabKey) {
+const VALID_TABS = Object.keys(DATA_FILES);
+
+function tabFromHash() {
+  const key = decodeURIComponent(location.hash.replace('#', '')).toLowerCase();
+  return VALID_TABS.includes(key) ? key : 'home';
+}
+
+async function switchTab(tabKey, scrollToId, { updateHistory = true } = {}) {
+  if (updateHistory && tabFromHash() !== tabKey) {
+    history.pushState(null, '', `#${tabKey}`);
+  }
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabKey);
   });
@@ -149,7 +227,11 @@ async function switchTab(tabKey) {
     ticker.textContent = data.tickerMessage || `Loaded module: ${tabKey.toUpperCase()}`;
     viewport.innerHTML = tabKey === 'home'
       ? renderHome(data)
-      : renderCardsSection(data, tabKey === 'marcus');
+      : tabKey === 'projects'
+        ? renderProjects(data)
+        : renderCardsSection(data, tabKey === 'marcus');
+    if (scrollToId) scrollToSection(scrollToId);
+    else window.scrollTo({ top: 0 });
   } catch (err) {
     viewport.innerHTML = `
       <div class="hud-panel">
@@ -164,6 +246,33 @@ document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
+// 6. Jump from a language chip (About me or Projects) to that language's list
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('flash');
+  void el.offsetWidth; // restart animation
+  el.classList.add('flash');
+}
+
+async function goToLanguage(langId) {
+  const sectionId = `lang-${langId}`;
+  const onProjects = document.querySelector('.nav-tab.active')?.dataset.tab === 'projects';
+  if (onProjects) scrollToSection(sectionId);
+  else await switchTab('projects', sectionId);
+}
+
+document.addEventListener('click', e => {
+  const chip = e.target.closest('[data-lang-target]');
+  if (chip) goToLanguage(chip.dataset.langTarget);
+});
+
 // Initialize
 runBootSequence();
-switchTab('home');
+switchTab(tabFromHash(), null, { updateHistory: false });
+
+// Back/forward buttons and manual hash edits
+window.addEventListener('hashchange', () => {
+  switchTab(tabFromHash(), null, { updateHistory: false });
+});
