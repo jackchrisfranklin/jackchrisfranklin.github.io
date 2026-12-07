@@ -131,11 +131,7 @@ function renderCard(item) {
       <h3 class="record-title">${item.title}</h3>
       ${item.subtitle ? `<div class="record-subtitle">${item.subtitle}</div>` : ''}
       <p class="record-desc">${item.description}</p>
-<<<<<<< HEAD
       ${item.link ? `<a href="${item.link}" ${/^https?:/.test(item.link) ? 'target="_blank" rel="noopener"' : ''} class="record-link">${item.linkLabel || 'INSPECT RECORD →'}</a>` : ''}
-=======
-      ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="record-link">${item.linkLabel || 'INSPECT RECORD →'}</a>` : ''}
->>>>>>> e49fed9f8417124854d6050c9172fd46255036ab
     </article>
   `;
 }
@@ -208,7 +204,6 @@ function renderCardsSection(data, isMarcus = false) {
 }
 
 // 5. Navigation Controller
-<<<<<<< HEAD
 const VALID_TABS = Object.keys(DATA_FILES);
 
 function tabFromHash() {
@@ -220,9 +215,6 @@ async function switchTab(tabKey, scrollToId, { updateHistory = true } = {}) {
   if (updateHistory && tabFromHash() !== tabKey) {
     history.pushState(null, '', `#${tabKey}`);
   }
-=======
-async function switchTab(tabKey, scrollToId) {
->>>>>>> e49fed9f8417124854d6050c9172fd46255036ab
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabKey);
   });
