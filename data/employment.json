@@ -1,7 +1,50 @@
 {
   "panelTitle": "EMPLOYMENT HISTORY // SERVICE LOG",
   "tickerMessage": "Loaded commercial and operational experience.",
+  "linkedin": "https://www.linkedin.com/in/jchfranklin/",
   "items": [
+    {
+      "tag": "CURRENT",
+      "date": "SEP 2026 – PRESENT",
+      "title": "Catering Assistant",
+      "subtitle": "Anglia Ruskin University",
+      "description": "Current role at Anglia Ruskin University."
+    },
+    {
+      "tag": "CURRENT",
+      "date": "DEC 2025 – PRESENT",
+      "title": "Ceremony Assistant",
+      "subtitle": "Graduation Attire Ltd • Part-time • Cambridge, UK",
+      "description": "Part-time ceremony support work. Skills: Customer Service, Teamwork."
+    },
+    {
+      "tag": "PART-TIME",
+      "date": "OCT 2025 – AUG 2026",
+      "title": "Student Ambassador",
+      "subtitle": "Anglia Ruskin University • Part-time • Cambridge, UK",
+      "description": "Worked a variety of temporary ambassador roles at university events such as open days. Duties depended on the shift, but typically included welcoming and signing in prospective students, helping organise the event, and answering questions about my course by sharing my own experience."
+    },
+    {
+      "tag": "PART-TIME",
+      "date": "JAN 2026 – APR 2026",
+      "title": "Officer Cadet",
+      "subtitle": "Cambridge University Officers' Training Corps • Part-time • Cambridge, UK",
+      "description": "Skills: Teamwork, Military Weapons Handling."
+    },
+    {
+      "tag": "CONTRACT",
+      "date": "NOV 2023",
+      "title": "Food and Beverage Assistant",
+      "subtitle": "Benets Cafe Cambridge • Contract • On-site",
+      "description": "Contract role at Benets Cafe, Cambridge."
+    },
+    {
+      "tag": "PART-TIME",
+      "date": "OCT 2022 – FEB 2023",
+      "title": "Shop Floor Assistant",
+      "subtitle": "triple 'a' Foodhall • Part-time • Nuneaton, UK",
+      "description": "Stock replenishment and stock rotation on the shop floor."
+    },
     {
       "tag": "FOUNDER",
       "date": "2025",

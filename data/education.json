@@ -1,13 +1,28 @@
 {
   "panelTitle": "EDUCATION // ACADEMIC LOG",
   "tickerMessage": "Loaded academic credentials and university coursework.",
+  "linkedin": "https://www.linkedin.com/in/jchfranklin/",
   "items": [
     {
       "tag": "UNDERGRADUATE",
-      "date": "PRESENT",
+      "date": "SEP 2023 – MAY 2028",
       "title": "BSc (Hons) Artificial Intelligence",
       "subtitle": "Anglia Ruskin University, Cambridge",
-      "description": "2nd Year student focusing on machine learning architectures, relational database design & implementation, software engineering, and local neural inference."
+      "description": "Focus on machine learning architectures, relational database design & implementation, software engineering, and local neural inference. Skills: C, C#."
+    },
+    {
+      "tag": "A LEVEL / BTEC",
+      "date": "SEP 2021 – APR 2023",
+      "title": "A Level, BTEC & CTEC",
+      "subtitle": "King Edward VI College",
+      "description": "Film/Cinema/Video Studies, Business Studies, Information Technology. Activities: ran for President of Community election. Skills: Project Management, IT Project Management."
+    },
+    {
+      "tag": "GCSE",
+      "date": "OCT 2019 – MAY 2021",
+      "title": "GCSEs",
+      "subtitle": "WMG Academy for Young Engineers",
+      "description": "Maths, English, Business Studies, Computer Science, Electronics, Engineering Manufacture. Activities: Robot club. Skills: Python, Business Management."
     }
   ]
 }

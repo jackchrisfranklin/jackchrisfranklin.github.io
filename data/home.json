@@ -6,5 +6,38 @@
   "bio": "Hi I'm Jack, I'm a 2nd Year student studying Artificial Intelligence at Anglia Ruskin University, Cambridge. I have over 5 years experience with Python, over 3 years experience with C and C++, and I have worked on a wide array of open-source and commercial products.",
   "photo": "assets/profile.jpg",
   "photoCaption": "J. C. FRANKLIN // CAMBRIDGE, UK",
-  "skills": ["Python (5+ Yrs)", "C / C++ (3+ Yrs)", "Kotlin & Jetpack Compose", "Local LLMs & Whisper", "Linux Systems", "SQL & Database Design"]
+  "skills": [
+    {
+      "label": "Python (5+ Yrs)",
+      "target": "python"
+    },
+    {
+      "label": "C / C++ (3+ Yrs)",
+      "target": "cpp"
+    },
+    {
+      "label": "Kotlin & Jetpack Compose",
+      "target": "kotlin"
+    },
+    {
+      "label": "Local LLMs & Whisper"
+    },
+    {
+      "label": "Linux Systems"
+    },
+    {
+      "label": "SQL & Database Design",
+      "target": "sql"
+    }
+  ],
+  "links": [
+    {
+      "label": "LINKEDIN →",
+      "url": "https://www.linkedin.com/in/jchfranklin/"
+    },
+    {
+      "label": "GITHUB →",
+      "url": "https://github.com/jackchrisfranklin"
+    }
+  ]
 }

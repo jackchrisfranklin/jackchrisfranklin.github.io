@@ -2,7 +2,7 @@
   "panelTitle": "M.A.R.C.U.S. // SYSTEM ARCHITECTURE",
   "tickerMessage": "Inspecting M.A.R.C.U.S. Desktop Shell & cognitive subsystems.",
   "systemSummary": {
-    "logo": "assets/marcus-logo.jpg",
+    "logo": "assets/marcus-logo.png",
     "title": "Marcus OS — Offline-First Personal AI Assistant",
     "description": "A modular, local-first AI assistant engineered across Debian Linux and Android, featuring quantized LLMs, Whisper STT, Piper TTS, speaker biometrics, and multi-agent task routing."
   },

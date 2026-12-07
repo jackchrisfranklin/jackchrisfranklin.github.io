@@ -503,3 +503,33 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== LANGUAGE LISTS / CLICKABLE CHIPS ==================== */
+.skill-chip-link {
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.skill-chip-link:hover,
+.skill-chip-link:focus-visible {
+  border-color: var(--cyan-bright);
+  background: var(--btn-active-bg);
+  outline: none;
+}
+.about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.lang-jump { margin-bottom: 22px; }
+.lang-section { margin-bottom: 28px; scroll-margin-top: 90px; padding: 4px; border-radius: 4px; }
+.lang-heading {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--cyan-bright);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.lang-count { color: var(--text-muted); font-size: 0.72rem; }
+.lang-section.flash { animation: lang-flash 1.6s ease-out; }
+@keyframes lang-flash {
+  0%   { box-shadow: 0 0 0 2px var(--cyan-bright); background: rgba(55, 179, 197, 0.12); }
+  100% { box-shadow: 0 0 0 2px transparent; background: transparent; }
+}
