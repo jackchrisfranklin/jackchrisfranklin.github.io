@@ -43,8 +43,8 @@
           "title": "Marcus AI Home Launcher",
           "subtitle": "Kotlin • Jetpack Compose • LiteRT-LM",
           "description": "Native Android home launcher integrating on-device LLM inference, Whisper speech recognition, and gaze-triggered interaction.",
-          "link": "https://github.com/jackchrisfranklin",
-          "linkLabel": "VIEW ON GITHUB →"
+          "link": "https://play.google.com/store/apps/details?id=com.jchristopherfranklin.marcus",
+          "linkLabel": "VIEW ON PLAY STORE →"
         }
       ]
     },

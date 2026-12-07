@@ -1,39 +1,67 @@
 {
   "panelTitle": "M.A.R.C.U.S. // SYSTEM ARCHITECTURE",
-  "tickerMessage": "Inspecting M.A.R.C.U.S. Desktop Shell & cognitive subsystems.",
+  "tickerMessage": "Inspecting M.A.R.C.U.S. Multiplatform Runtime, Local AI Pipeline & X11 Desktop Shell.",
   "systemSummary": {
     "logo": "assets/marcus-logo.png",
-    "title": "Marcus OS — Offline-First Personal AI Assistant",
-    "description": "A modular, local-first AI assistant engineered across Debian Linux and Android, featuring quantized LLMs, Whisper STT, Piper TTS, speaker biometrics, and multi-agent task routing."
+    "title": "Marcus OS — Multiplatform Offline-First AI Assistant & Launcher",
+    "description": "An offline-first personal AI launcher and Linux/Desktop companion engineered in Kotlin, Jetpack Compose Multiplatform, and zero-dependency Python across Android and x86_64/ARM desktops—unifying on-device Gemma 4 & Qwen inference, neural Piper ONNX TTS, Vosk/Wav2Vec2 offline STT, bio-inspired cognitive state modelling, and a low-level X11 compositor layer."
   },
   "items": [
     {
+      "tag": "ARCHITECTURE",
+      "date": "MULTIPLATFORM",
+      "title": "Shared Kotlin Core & Multiplatform Targets",
+      "subtitle": ":core • :app (Android) • :desktop (Compose JVM 17)",
+      "description": "Modular Gradle architecture sharing cognitive state, phonemizer/TTS DSP, intent routing, and device-adaptive UI modes across native Android (API 26–36 Home Launcher) and native desktop packages (.deb, AppImage, .exe, .msi, .dmg)."
+    },
+    {
       "tag": "DESKTOP SHELL",
-      "date": "ACTIVE",
-      "title": "Marcus OS Desktop HUD",
-      "subtitle": "Linux • Python • Local Inference",
-      "description": "Tactical desktop overlay providing real-time voice command execution, pinned notes, media controls, and system telemetry."
+      "date": "X11 / i3",
+      "title": "Marcus OS Desktop HUD & X11 Compositor Layer",
+      "subtitle": "Compose Desktop • ctypes libX11 • Regolith / i3",
+      "description": "Native desktop shell featuring a zero-dependency Python ctypes libX11 controller that pins multi-monitor HUD canvases below tiled windows via override_redirect, _NET_WM_WINDOW_TYPE_DESKTOP, and event-driven XLowerWindow, alongside dockable EWMH top struts, custom Python venv provisioning, and D-Bus notification streaming."
     },
     {
-      "tag": "VOICE PIPELINE",
-      "date": "CORE",
-      "title": "Offline STT & Neural TTS",
-      "subtitle": "faster-whisper • Piper-TTS",
-      "description": "Low-latency local speech transcription and natural voice synthesis running entirely without cloud dependencies."
+      "tag": "ON-DEVICE AI",
+      "date": "HYBRID ENGINE",
+      "title": "LiteRT-LM & Quantized GGUF Inference Pipeline",
+      "subtitle": "Gemma 4 / Qwen 3 (LiteRT-LM) • llama.cpp / Ollama Bridge",
+      "description": "Two-tier execution routing deterministic regex and TF-IDF semantic intents in sub-millisecond Ultra Eco mode before escalating to hardware-accelerated Google LiteRT-LM (OpenCL/Vulkan/XNNPACK) on Android or a stdlib Python HTTP server hosting quantized Qwen GGUF weights over loopback on Desktop."
     },
     {
-      "tag": "MULTI-AGENT",
-      "date": "ECOSYSTEM",
-      "title": "Specialized Subsystem Agents",
-      "subtitle": "Marsh • Christine • Lill-E",
-      "description": "Modular cognitive architecture separating security monitoring, system maintenance, and episodic memory."
+      "tag": "VOICE & DSP",
+      "date": "NEURAL AUDIO",
+      "title": "Pipelined Piper ONNX TTS & Offline STT",
+      "subtitle": "Piper VITS (ONNX Runtime) • Vosk • Wav2Vec2-960h ONNX",
+      "description": "Custom neural speech stack pairing a ground-up English G2P + CMUdict IPA phonemizer (with espeak-ng parity on Linux), per-sentence pipelined ONNX synthesis, and peak-guarded PCM16 de-click DSP with offline Vosk (Desktop) and Wav2Vec2-Base-960h ONNX (Android) speech recognition plus Bluetooth SCO/A2DP audio routing."
+    },
+    {
+      "tag": "COGNITIVE CORE",
+      "date": "LILL-E ENGINE",
+      "title": "Bio-Inspired Neuromodulation & 5 Personas",
+      "subtitle": "CanineBrain • Amygdala • Prefrontal • Cerebellum",
+      "description": "Stateful cognitive subsystem tracking Dopamine, Serotonin, Cortisol, and Norepinephrine curves (including battery-strain coupling), threat detection (Amygdala), Markov-chain next-action prediction (Cerebellum), and five switchable persona cores: Marcus, Geraldine, Marway, Marsh, and Vale."
+    },
+    {
+      "tag": "MEDIA & CAST",
+      "date": "LAN & VAULT",
+      "title": "Biometric Private Vault, 5-Band EQ & LAN Casting",
+      "subtitle": "Media3 ExoPlayer • Camera2 Face Cosine ID • UPnP/DLNA & Cast",
+      "description": "Local-first audio/video studio and HUD Gallery featuring an embedded LAN HTTP byte-range media server for UPnP/DLNA and Google Cast streaming to Smart TVs, Media3 background playback, headless mpv/ffplay/cvlc desktop playback, and a PIN/Camera2 24x24 luminance cosine face-embedding vault."
+    },
+    {
+      "tag": "EXTENSIBILITY",
+      "date": "SANDBOXED",
+      "title": "Multi-Language Custom Plugin Runtime",
+      "subtitle": "JavaScript • TypeScript • Python • JSON Transpiler",
+      "description": "Extensible automation runtime with a built-in transpiler supporting custom trigger patterns, isolated key-value storage, Knowledge Bank hooks with Zero-PII auditing, and strict capability/offline-airgap enforcement."
     },
     {
       "tag": "COMPLIANCE",
-      "date": "HOSTED",
-      "title": "Marcus Privacy & Legal Documentation",
-      "subtitle": "Google Play Store Compliance",
-      "description": "Official privacy policy, permissions disclosures, and user data deletion documentation for Marcus AI Home Launcher.",
+      "date": "UK GDPR",
+      "title": "100% Offline Airgap & Play Store Compliance",
+      "subtitle": "Loopback Guardrails • Right to Erasure • Legal Portal",
+      "description": "Single-toggle network airgap blocking all external egress while keeping 127.0.0.1 inference active, one-tap full erasure of local weights, embeddings, vault media, and Markov histories, AutoBackup exclusions, and hosted privacy/permissions documentation.",
       "link": "/legal/",
       "linkLabel": "OPEN LEGAL DOCS →"
     }
