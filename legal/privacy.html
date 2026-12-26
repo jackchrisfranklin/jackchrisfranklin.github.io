@@ -161,7 +161,7 @@
       <li><strong>Conversation Logs, Direct Chat &amp; Habit Sequences:</strong> Optional home conversation turns (<code>sync_memory.csv</code>, exported as <code>memory.csv</code>), standalone Direct LLM Chat sessions (<code>direct_chat_sessions_v1.json</code>), and Markov habit transitions (<code>Cerebellum</code>). Direct LLM Chat queries your offline Knowledge Bank first and reads <code>memory.csv</code> strictly read-only when relevant. Logging can be paused, edited, exported, or wiped at any time.</li>
       <li><strong>Installed App Routing (App-First Voice Control):</strong> Marcus scans installed launcher packages locally via Android&rsquo;s package manager so you can launch installed or system apps (for example, opening Google Keep when you ask to open Keep Notes) before falling back to Marcus&rsquo;s own applets unless Marcus is explicitly named. Your installed app list never leaves your phone.</li>
       <li><strong>HUD Gallery &amp; Private Folder:</strong> Indexes local photos, videos, and audio strictly on-device with zero autoplay. Items moved to the <strong>Private Folder</strong> are copied into private app storage (<code>files/gallery_private/</code> and <code>gallery_vault_v1.json</code>) and locked with a locally salted SHA-256 PIN hash (and optional local face unlock). The vault locks automatically when you exit the Gallery or turn off the screen. If you forget your Private Folder PIN, you can recover access using Android&rsquo;s system lockscreen prompt (<code>KeyguardManager</code>): Android verifies your device PIN, pattern, or biometric natively and returns only a pass or fail result to Marcus.</li>
-      <li><strong>Optional Face Recognition Profiles:</strong> Off by default. If enabled, mathematical facial geometry vectors are stored only on your device inside <code>SharedPreferences</code>; no face images or vectors are transmitted off the phone.</li>
+      <li><strong>Optional Face Recognition Profiles:</strong> Off by default. If enabled, face enrolment data derived from your camera image is stored only on your device inside <code>SharedPreferences</code>; no face images or enrolment data are transmitted off the phone.</li>
       <li><strong>Downloaded AI Models, Voices &amp; Optional Offline STT Pack:</strong> Downloaded LiteRT-LM language models (<code>files/models/</code>), Piper-TTS ONNX voices (<code>files/piper_voices/</code>), and the optional Wav2Vec2-Base-960h quantized ONNX speech-to-text backup (<code>files/offline_stt/</code>) live solely in private app storage and are excluded from Google Cloud Auto Backup and device-to-device transfers.</li>
     </ul>
 
@@ -180,7 +180,7 @@
 
     <h2>5. User-Created Plugins</h2>
     <p>
-      Zero third-party plugins are pre-installed. If you create or import local scripts (JavaScript, TypeScript, Python, or JSON) under <em>Settings &rarr; Plugins &amp; Extensions</em>, those scripts run locally under the capabilities you explicitly grant and respect <em>100% Offline Privacy Mode</em>.
+      Zero third-party plugins are pre-installed. If you create or import plugins (JSON only in the Google Play build; the sideload build also accepts JavaScript and TypeScript or Python-style scripts) under <em>Settings &rarr; Plugins &amp; Extensions</em>, those plugins run under the capabilities you explicitly grant and respect <em>100% Offline Privacy Mode</em>.
     </p>
 
     <h2>6. Subscriptions, Purchases &amp; Billing (Google Play &amp; RevenueCat)</h2>

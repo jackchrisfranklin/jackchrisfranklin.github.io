@@ -1,67 +1,67 @@
 {
   "panelTitle": "M.A.R.C.U.S. // SYSTEM ARCHITECTURE",
-  "tickerMessage": "Inspecting M.A.R.C.U.S. Multiplatform Runtime, Local AI Pipeline & X11 Desktop Shell.",
+  "tickerMessage": "Viewing Marcus: the Android home launcher and my private desktop version.",
   "systemSummary": {
     "logo": "assets/marcus-logo.png",
-    "title": "Marcus OS — Multiplatform Offline-First AI Assistant & Launcher",
-    "description": "An offline-first personal AI launcher and Linux/Desktop companion engineered in Kotlin, Jetpack Compose Multiplatform, and zero-dependency Python across Android and x86_64/ARM desktops—unifying on-device Gemma 4 & Qwen inference, neural Piper ONNX TTS, Vosk/Wav2Vec2 offline STT, bio-inspired cognitive state modelling, and a low-level X11 compositor layer."
+    "title": "Marcus AI: Home Launcher & Private Desktop Companion",
+    "description": "Marcus is an offline-first Android home screen replacement with a built-in assistant, written in Kotlin with Jetpack Compose. I also run a private desktop version, built with Compose Multiplatform, which is not publicly distributed."
   },
   "items": [
     {
-      "tag": "ARCHITECTURE",
-      "date": "MULTIPLATFORM",
-      "title": "Shared Kotlin Core & Multiplatform Targets",
-      "subtitle": ":core • :app (Android) • :desktop (Compose JVM 17)",
-      "description": "Modular Gradle architecture sharing cognitive state, phonemizer/TTS DSP, intent routing, and device-adaptive UI modes across native Android (API 26–36 Home Launcher) and native desktop packages (.deb, AppImage, .exe, .msi, .dmg)."
-    },
-    {
-      "tag": "DESKTOP SHELL",
-      "date": "X11 / i3",
-      "title": "Marcus OS Desktop HUD & X11 Compositor Layer",
-      "subtitle": "Compose Desktop • ctypes libX11 • Regolith / i3",
-      "description": "Native desktop shell featuring a zero-dependency Python ctypes libX11 controller that pins multi-monitor HUD canvases below tiled windows via override_redirect, _NET_WM_WINDOW_TYPE_DESKTOP, and event-driven XLowerWindow, alongside dockable EWMH top struts, custom Python venv provisioning, and D-Bus notification streaming."
+      "tag": "LAUNCHER",
+      "date": "ANDROID",
+      "title": "Home Screen & Built-in Tools",
+      "subtitle": "Kotlin • Jetpack Compose",
+      "description": "Multi-page home screen and app drawer with voice and text commands, notes, alarms, timers, reminders, calculator, file explorer, media player and voice notes."
     },
     {
       "tag": "ON-DEVICE AI",
-      "date": "HYBRID ENGINE",
-      "title": "LiteRT-LM & Quantized GGUF Inference Pipeline",
-      "subtitle": "Gemma 4 / Qwen 3 (LiteRT-LM) • llama.cpp / Ollama Bridge",
-      "description": "Two-tier execution routing deterministic regex and TF-IDF semantic intents in sub-millisecond Ultra Eco mode before escalating to hardware-accelerated Google LiteRT-LM (OpenCL/Vulkan/XNNPACK) on Android or a stdlib Python HTTP server hosting quantized Qwen GGUF weights over loopback on Desktop."
+      "date": "ANDROID",
+      "title": "Local Language Models",
+      "subtitle": "Gemma 4 • LiteRT-LM",
+      "description": "Rule-based intent matching for commands, plus optional downloadable or imported language models that run on the phone, with a full-screen Direct Chat."
     },
     {
-      "tag": "VOICE & DSP",
-      "date": "NEURAL AUDIO",
-      "title": "Pipelined Piper ONNX TTS & Offline STT",
-      "subtitle": "Piper VITS (ONNX Runtime) • Vosk • Wav2Vec2-960h ONNX",
-      "description": "Custom neural speech stack pairing a ground-up English G2P + CMUdict IPA phonemizer (with espeak-ng parity on Linux), per-sentence pipelined ONNX synthesis, and peak-guarded PCM16 de-click DSP with offline Vosk (Desktop) and Wav2Vec2-Base-960h ONNX (Android) speech recognition plus Bluetooth SCO/A2DP audio routing."
+      "tag": "VOICE",
+      "date": "ANDROID",
+      "title": "Speech In and Out",
+      "subtitle": "Android speech • Wav2Vec2 • Piper",
+      "description": "Uses Android speech recognition, with an optional manually installed offline Wav2Vec2 backup. Speech output uses Piper neural voices or Android text-to-speech."
     },
     {
-      "tag": "COGNITIVE CORE",
-      "date": "LILL-E ENGINE",
-      "title": "Bio-Inspired Neuromodulation & 5 Personas",
-      "subtitle": "CanineBrain • Amygdala • Prefrontal • Cerebellum",
-      "description": "Stateful cognitive subsystem tracking Dopamine, Serotonin, Cortisol, and Norepinephrine curves (including battery-strain coupling), threat detection (Amygdala), Markov-chain next-action prediction (Cerebellum), and five switchable persona cores: Marcus, Geraldine, Marway, Marsh, and Vale."
+      "tag": "PERSONALITY",
+      "date": "LILL-E",
+      "title": "Mood Engine & Companions",
+      "subtitle": "CanineBrain • Cerebellum",
+      "description": "Simulated mood signals (cortisol, dopamine, serotonin, oxytocin and energy), next-action learning, an animated emoticon and five companion profiles: Marcus, Geraldine, Marway, Marsh and Vale."
     },
     {
-      "tag": "MEDIA & CAST",
-      "date": "LAN & VAULT",
-      "title": "Biometric Private Vault, 5-Band EQ & LAN Casting",
-      "subtitle": "Media3 ExoPlayer • Camera2 Face Cosine ID • UPnP/DLNA & Cast",
-      "description": "Local-first audio/video studio and HUD Gallery featuring an embedded LAN HTTP byte-range media server for UPnP/DLNA and Google Cast streaming to Smart TVs, Media3 background playback, headless mpv/ffplay/cvlc desktop playback, and a PIN/Camera2 24x24 luminance cosine face-embedding vault."
+      "tag": "MEDIA",
+      "date": "ANDROID",
+      "title": "Gallery, Casting & Fitness",
+      "subtitle": "DLNA • Google Cast",
+      "description": "Gallery with a PIN-locked private folder, casting to TVs over the local network, and workout tracking for running, walking, treadmill and cycling. Optional face unlock is a convenience lock, not high-security biometrics."
     },
     {
       "tag": "EXTENSIBILITY",
-      "date": "SANDBOXED",
-      "title": "Multi-Language Custom Plugin Runtime",
-      "subtitle": "JavaScript • TypeScript • Python • JSON Transpiler",
-      "description": "Extensible automation runtime with a built-in transpiler supporting custom trigger patterns, isolated key-value storage, Knowledge Bank hooks with Zero-PII auditing, and strict capability/offline-airgap enforcement."
+      "date": "PLUGINS",
+      "title": "User Plugins",
+      "subtitle": "Differs by build",
+      "description": "The Google Play build supports JSON plugins only. The sideload build also runs JavaScript, plus simple TypeScript and Python-style scripts that are rewritten into JavaScript."
     },
     {
-      "tag": "COMPLIANCE",
+      "tag": "DESKTOP",
+      "date": "PRIVATE",
+      "title": "My Desktop Version",
+      "subtitle": "Compose Multiplatform • Python AI server",
+      "description": "A private companion with full HUD, slim bar and floating pod modes. A local Python server provides language model and speech-to-text features using separately installed models. Its deepest system integration is on Linux."
+    },
+    {
+      "tag": "PRIVACY",
       "date": "UK GDPR",
-      "title": "100% Offline Airgap & Play Store Compliance",
-      "subtitle": "Loopback Guardrails • Right to Erasure • Legal Portal",
-      "description": "Single-toggle network airgap blocking all external egress while keeping 127.0.0.1 inference active, one-tap full erasure of local weights, embeddings, vault media, and Markov histories, AutoBackup exclusions, and hosted privacy/permissions documentation.",
+      "title": "Offline by Default",
+      "subtitle": "Privacy Mode • Data Erasure",
+      "description": "The Android app starts in Offline Privacy Mode. Weather, web search and model downloads need Online Mode. Voice input depends on your Android speech provider. Erase All Personal Data removes personal data; downloaded models are removed separately.",
       "link": "/legal/",
       "linkLabel": "OPEN LEGAL DOCS →"
     }
