@@ -24,6 +24,14 @@
           "description": "AI-powered clap sound detection.",
           "link": "https://github.com/jackchrisfranklin/ai_clap_detection",
           "linkLabel": "VIEW ON GITHUB →"
+        },
+        {
+          "tag": "AI / FUNCTIONAL",
+          "date": "PYTHON",
+          "title": "PyTorch_Intent_Classifier",
+          "description": "A basic Intent Classifier (program that determines the context of what the user is saying) using a PyTorch feed-forward neural network.",
+          "link": "https://github.com/jackchrisfranklin/pytorch-intent-classifier.git",
+          "linkLabel": "VIEW ON GITHUB →"
         }
       ]
     },
